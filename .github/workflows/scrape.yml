@@ -1,7 +1,5 @@
 name: Scrape Table Sums
-
 on: [push]
-
 jobs:
   scrape:
     runs-on: ubuntu-latest
@@ -9,20 +7,9 @@ jobs:
       - uses: actions/checkout@v4
       
       - name: Install dependencies (23f2001372@ds.study.iitm.ac.in)
-        run: npm ci
-      
-      - uses: browser-actions/setup-playwright@v1
-        with:
-          playwright-version: 'latest'
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
       
       - name: Run scraper
         run: node scrape.js
-      
-      - name: Upload logs if failed
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: logs
-          path: |
-            playwright-report/
-            trace/
